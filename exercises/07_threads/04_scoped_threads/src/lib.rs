@@ -1,9 +1,15 @@
 // TODO: Given a vector of integers, split it in two halves
 //  and compute the sum of each half in a separate thread.
 //  Don't perform any heap allocation. Don't leak any memory.
-
 pub fn sum(v: Vec<i32>) -> i32 {
-    todo!()
+    let midpoint = v.len() / 2;
+    let mut first: i32 = 0;
+    let mut second: i32 = 0;
+    std::thread::scope(|scope| {
+        scope.spawn(|| first = v[..midpoint].into_iter().sum::<i32>());
+        scope.spawn(|| second = v[midpoint..].into_iter().sum::<i32>());
+    });
+    first + second
 }
 
 #[cfg(test)]

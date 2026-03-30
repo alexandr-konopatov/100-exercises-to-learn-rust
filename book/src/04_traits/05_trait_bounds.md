@@ -58,14 +58,17 @@ We can do better using **generics**.\
 Generics allow us to write code that works with a **type parameter** instead of a concrete type:
 
 ```rust
+
 fn print_if_even<T>(n: T)
 where
-    T: IsEven + Debug
+    T: IsEven + std::fmt::Debug
 {
     if n.is_even() {
         println!("{n:?} is even");
     }
 }
+print_if_even(22i32)
+
 ```
 
 `print_if_even` is a **generic function**.\
