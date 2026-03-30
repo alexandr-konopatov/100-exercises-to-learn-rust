@@ -8,3 +8,60 @@
 //   It should be possible to print its debug representation.
 //
 // Tests are located in the `tests` folder—pay attention to the visibility of your types and methods.
+#[derive(Debug, Copy, Clone)]
+pub struct SaturatingU16 {
+    value: u16,
+}
+impl SaturatingU16 {
+    pub fn new(value: u16) -> Self {
+        Self { value: value, }
+    }
+}
+impl std::cmp::PartialEq<u16> for SaturatingU16 {
+    fn eq(&self, other: &u16) -> bool {
+        self.value == *other
+    }
+}
+impl std::cmp::PartialEq for SaturatingU16 {
+    fn eq(&self, other: &Self) -> bool {
+        self.value == other.value
+    }
+}
+impl std::ops::Add<SaturatingU16> for SaturatingU16 {
+    type Output = Self;
+    fn add(self, other: SaturatingU16) -> Self{
+        Self { value: self.value.saturating_add(other.value) }
+    }
+}
+impl std::ops::Add<&SaturatingU16> for SaturatingU16 {
+    type Output = Self;
+    fn add(self, other: &SaturatingU16) -> Self{
+        Self { value: self.value.saturating_add(other.value) }
+    }
+}
+impl std::ops::Add<u16> for SaturatingU16 {
+    type Output = Self;
+    fn add(self, other: u16) -> Self{
+        Self { value: self.value.saturating_add(other) }
+    }
+}
+impl From<u16> for SaturatingU16 {
+    fn from(target: u16) -> Self {
+        Self::new(target.into())
+    } 
+}
+impl From<u8> for SaturatingU16 {
+    fn from(target: u8) -> Self {
+        Self::new(target.into())
+    } 
+}
+impl From<&u16> for SaturatingU16 {
+    fn from(target: &u16) -> Self {
+        Self::new(*target)
+    } 
+}
+impl From<&u8> for SaturatingU16 {
+    fn from(target: &u8) -> Self {
+        Self::new((*target).into())
+    } 
+}

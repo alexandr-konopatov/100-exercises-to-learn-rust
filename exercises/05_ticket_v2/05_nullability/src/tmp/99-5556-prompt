@@ -1,0 +1,116 @@
+<Context>
+You receive a selection in neovim that you need to replace with new code.
+The selection's contents may contain notes, incorporate the notes every time if there are some.
+consider the context of the selection and what you are suppose to be implementing
+<SELECTION_LOCATION>
+range(point(38,2),point(43,6))
+</SELECTION_LOCATION>
+<SELECTION_CONTENT>
+   pub fn assigned_to(&self) -> Option<&String> {
+        match &(self.status) {
+            InProgress => Some(&InProgress.assigned_to),
+            _ => None,
+        }
+    }
+</SELECTION_CONTENT>
+<FILE_CONTAINING_SELECTION>
+// TODO: Implement `Ticket::assigned_to` using `Option` as the return type.
+
+#[derive(Debug, PartialEq)]
+struct Ticket {
+    title: String,
+    description: String,
+    status: Status,
+}
+
+#[derive(Debug, PartialEq)]
+enum Status {
+    ToDo,
+    InProgress { assigned_to: String },
+    Done,
+}
+
+impl Ticket {
+    pub fn new(title: String, description: String, status: Status) -> Ticket {
+        if title.is_empty() {
+            panic!("Title cannot be empty");
+        }
+        if title.len() > 50 {
+            panic!("Title cannot be longer than 50 bytes");
+        }
+        if description.is_empty() {
+            panic!("Description cannot be empty");
+        }
+        if description.len() > 500 {
+            panic!("Description cannot be longer than 500 bytes");
+        }
+
+        Ticket {
+            title,
+            description,
+            status,
+        }
+    }
+    pub fn assigned_to(&self) -> Option<&String> {
+        match &(self.status) {
+            InProgress => Some(&InProgress.assigned_to),
+            _ => None,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use common::{valid_description, valid_title};
+
+    #[test]
+    fn test_todo() {
+        let ticket = Ticket::new(valid_title(), valid_description(), Status::ToDo);
+        assert!(ticket.assigned_to().is_none());
+    }
+
+    #[test]
+    fn test_done() {
+        let ticket = Ticket::new(valid_title(), valid_description(), Status::Done);
+        assert!(ticket.assigned_to().is_none());
+    }
+
+    #[test]
+    fn test_in_progress() {
+        let ticket = Ticket::new(
+            valid_title(),
+            valid_description(),
+            Status::InProgress {
+                assigned_to: "Alice".to_string(),
+            },
+        );
+        assert_eq!(ticket.assigned_to(), Some(&"Alice".to_string()));
+    }
+}
+</FILE_CONTAINING_SELECTION>
+
+</Context>
+<Prompt>
+Fix this, so it returns assignet_to as a Option<&String> type if status is InProgress, othervise return None
+</Prompt>
+
+<Location><File>/rg/barshad_prj/aleksandr-k/learning_rust/100-exercises-to-learn-rust/exercises/05_ticket_v2/05_nullability/src/lib.rs</File><Function>range(point(38,2),point(43,6))</Function></Location>
+<FunctionText>   pub fn assigned_to(&self) -> Option<&String> {
+        match &(self.status) {
+            InProgress => Some(&InProgress.assigned_to),
+            _ => None,
+        }
+    }</FunctionText>
+<TEMP_FILE>./tmp/99-5556</TEMP_FILE>
+<MustObey>
+NEVER alter any file other than TEMP_FILE.
+never provide the requested changes as conversational output. Return only the code.
+ONLY provide requested changes by writing the change to TEMP_FILE
+
+never attempt to read TEMP_FILE.
+It is purely for output.
+Previous contents, which may not exist, can be written over without worry
+After writing TEMP_FILE once you should be done.  Be done and end the session.
+
+</MustObey>

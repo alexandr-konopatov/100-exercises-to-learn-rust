@@ -18,7 +18,12 @@ impl Ticket {
     // as well as some `String` methods. Use the documentation of Rust's standard library
     // to find the most appropriate options -> https://doc.rust-lang.org/std/string/struct.String.html
     fn new(title: String, description: String, status: String) -> Self {
-        todo!();
+        fn check(condition: bool, message: &str){ if condition == true { panic!("{}", message) } }
+        check(!(status == "To-Do") & !(status == "In Progress") & !(status == "Done"), "Only `To-Do`, `In Progress`, and `Done` statuses are allowed");
+        check(title.len() == 0, "Title cannot be empty");
+        check(description.len() == 0, "Description cannot be empty");
+        check(description.len() >= 500, "Description cannot be longer than 500 bytes");
+        check(title.len() >= 50, "Title cannot be longer than 50 bytes");
         Self {
             title,
             description,

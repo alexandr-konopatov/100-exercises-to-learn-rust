@@ -37,6 +37,11 @@ impl TicketStore {
     pub fn add_ticket(&mut self, ticket: Ticket) {
         self.tickets.push(ticket);
     }
+    
+    // Consuming iteration (yields Ticket, takes ownership of self)
+    pub fn into_iter(self) -> std::vec::IntoIter<Ticket> {
+        self.tickets.into_iter()
+    }
 }
 
 #[cfg(test)]

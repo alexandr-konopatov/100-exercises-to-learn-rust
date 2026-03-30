@@ -2,6 +2,7 @@
 
 pub struct WeekTemperatures {
     // TODO
+    week_day : [i32; 7],
 }
 
 pub enum Weekday {
@@ -16,15 +17,33 @@ pub enum Weekday {
 
 impl WeekTemperatures {
     pub fn new() -> Self {
-        todo!()
+        WeekTemperatures {
+            week_day: [i32::MIN; 7],
+        }
     }
 
     pub fn get_temperature(&self, day: Weekday) -> Option<i32> {
-        todo!()
+        let temp = &self.week_day.get(Self::match_day(day));
+        match temp {
+            &Some(&(i32::MIN)) => None,
+            _ => temp.copied(),
+        }
     }
 
     pub fn set_temperature(&mut self, day: Weekday, temperature: i32) {
-        todo!()
+        self.week_day[Self::match_day(day)] = temperature;
+    }
+
+    fn match_day(day: Weekday) -> usize {
+        match day {
+            Weekday::Monday => 0,
+            Weekday::Tuesday => 1,
+            Weekday::Wednesday => 2,
+            Weekday::Thursday => 3,
+            Weekday::Friday => 4,
+            Weekday::Saturday => 5,
+            Weekday::Sunday => 6,
+        }
     }
 }
 

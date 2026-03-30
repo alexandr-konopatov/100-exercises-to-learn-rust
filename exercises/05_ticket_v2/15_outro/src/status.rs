@@ -1,10 +1,34 @@
 // TODO: Implement `TryFrom<String>` and `TryFrom<&str>` for the `Status` enum.
 //  The parsing should be case-insensitive.
+pub use crate::ticketErrors::TicketErrors;
 
+#[derive(Debug, PartialEq)]
 pub enum Status {
     ToDo,
     InProgress,
     Done,
+}
+impl TryFrom<&str> for Status {
+    type Error = TicketErrors;
+    fn try_from(value: &str) -> Result<Self, TicketErrors> {
+        match value.to_lowercase().as_str()  {
+            "todo" => Ok(Self::ToDo), 
+            "inprogress" => Ok(Self::InProgress), 
+            "done" => Ok(Self::Done), 
+            _ => Err(TicketErrors::StatusInvalid),
+        }
+    }
+}
+impl TryFrom<String> for Status {
+    type Error = TicketErrors;
+    fn try_from(value: String) -> Result<Self, TicketErrors> {
+        match value.to_lowercase().as_str()  {
+            "todo" => Ok(Self::ToDo), 
+            "inprogress" => Ok(Self::InProgress), 
+            "done" => Ok(Self::Done), 
+            _ => Err(TicketErrors::StatusInvalid),
+        }
+    }
 }
 
 #[cfg(test)]

@@ -92,6 +92,11 @@ impl MaybeZero for WrappingU32 {
         self.inner == 0
     }
 }
+impl PartialEq for WrappingU32 {
+    fn eq(&self, _other: &Self) -> bool {
+        &self.inner == &Self.inner
+    }
+}
 ```
 
 ### Invoking a trait method

@@ -1,8 +1,27 @@
 // TODO: Implement `TryFrom<String>` and `TryFrom<&str>` for the `TicketDescription` type,
 //   enforcing that the description is not empty and is not longer than 500 bytes.
 //   Implement the traits required to make the tests pass too.
+pub use crate::ticketErrors::TicketErrors;
 
+#[derive(Debug)]
 pub struct TicketDescription(String);
+
+impl TryFrom<&str> for TicketDescription {
+    type Error = TicketErrors;
+    fn try_from(value: &str) -> Result<Self, TicketErrors> {
+        if value.is_empty() == true { return Err(TicketErrors::DescriptionEmpty); }
+        if value.len() > 500 { return Err(TicketErrors::DescriptionTooLong); }
+        Ok(Self(value.into()))
+    }
+}
+impl TryFrom<String> for TicketDescription {
+    type Error = TicketErrors;
+    fn try_from(value: String) -> Result<Self, TicketErrors> {
+        if value.is_empty() == true { return Err(TicketErrors::DescriptionEmpty); }
+        if value.len() > 500 { return Err(TicketErrors::DescriptionTooLong); }
+        Ok(Self(value))
+    }
+}
 
 #[cfg(test)]
 mod tests {

@@ -1,0 +1,82 @@
+<Context>
+You receive a selection in neovim that you need to replace with new code.
+The selection's contents may contain notes, incorporate the notes every time if there are some.
+consider the context of the selection and what you are suppose to be implementing
+<SELECTION_LOCATION>
+range(point(27,1),point(27,27))
+</SELECTION_LOCATION>
+<SELECTION_CONTENT>
+impl From<&u32> for u32 {}
+</SELECTION_CONTENT>
+<FILE_CONTAINING_SELECTION>
+// TODO: Define a new trait, `Power`, that has a method `power` that raises `self`
+//  to the power of `n`.
+//  The trait definition and its implementations should be enough to get
+//  the tests to compile and pass.
+//
+// Recommendation: you may be tempted to write a generic implementation to handle
+// all cases at once. However, this is fairly complicated and requires the use of
+// additional crates (i.e. `num-traits`).
+// Even then, it might be preferable to use a simple macro instead to avoid
+// the complexity of a highly generic implementation. Check out the
+// "Little book of Rust macros" (https://veykril.github.io/tlborm/) if you're
+// interested in learning more about it.
+// You don't have to though: it's perfectly okay to write three separate
+// implementations manually. Venture further only if you're curious.
+
+pub trait Power<U> {
+    fn power(self, n: U) -> u32;
+}
+
+impl<U: Into<u32>> Power<U> for u32 {
+    fn power(self, n: U) -> u32 {
+        let n: u32 = n.into();
+        (0..n).fold(1, |acc, _| acc * self)
+    }
+}
+
+impl From<&u32> for u32 {}
+
+#[cfg(test)]
+mod tests {
+    use super::Power;
+
+    #[test]
+    fn test_power_u16() {
+        let x: u32 = 2_u32.power(3u16);
+        assert_eq!(x, 8);
+    }
+
+    #[test]
+    fn test_power_u32() {
+        let x: u32 = 2_u32.power(3u32);
+        assert_eq!(x, 8);
+    }
+
+    #[test]
+    fn test_power_ref_u32() {
+        let x: u32 = 2_u32.power(&3u32);
+        assert_eq!(x, 8);
+    }
+}
+</FILE_CONTAINING_SELECTION>
+
+</Context>
+<Prompt>
+Implement From<&u32> for u32
+</Prompt>
+
+<Location><File>/rg/barshad_prj/aleksandr-k/learning_rust/100-exercises-to-learn-rust/exercises/04_traits/10_assoc_vs_generic/src/lib.rs</File><Function>range(point(27,1),point(27,27))</Function></Location>
+<FunctionText>impl From<&u32> for u32 {}</FunctionText>
+<TEMP_FILE>./tmp/99-9307</TEMP_FILE>
+<MustObey>
+NEVER alter any file other than TEMP_FILE.
+never provide the requested changes as conversational output. Return only the code.
+ONLY provide requested changes by writing the change to TEMP_FILE
+
+never attempt to read TEMP_FILE.
+It is purely for output.
+Previous contents, which may not exist, can be written over without worry
+After writing TEMP_FILE once you should be done.  Be done and end the session.
+
+</MustObey>

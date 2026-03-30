@@ -1,0 +1,5 @@
+impl From<&u32> for u32 {
+    fn from(value: &u32) -> Self {
+        *value
+    }
+}
